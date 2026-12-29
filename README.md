@@ -1,0 +1,94 @@
+# Typed units of measurement
+
+Keep the unit attached to a number from the moment you read it until you display or store it. This pure Dart package combines typed arithmetic, exact rational values and localized input. The [standard catalog](doc/catalog.md) contains 909 units and scales across 39 named dimensions.
+
+## What goes wrong with a plain number?
+
+| Problem | How the library helps |
+| --- | --- |
+| A reader sends pounds to a function expecting grams. | Accept `Measurement<Mass>` and convert once with `toUnit(Units.gram)`. Use a [unit contract](doc/api.md#require-a-specific-representation) when the function requires a fixed representation. |
+| A calculation adds a length to a mass. | Dart rejects the expression when the types are known. Checked operations return a typed failure for mixed input. |
+| A third of a serving drifts after repeated rounding. | Keep a `Rational` through calculation and storage. Choose rounding at the boundary. |
+| `1,5` or `١٢٫٥` is misread by an English-only field. | Select the input locale. Supply the unit separately for a numeric picker. |
+| A recipe says `cup` without a convention. | Get candidate IDs and select the appropriate recipe or label definition. A food-specific mass needs more information. |
+| A supplier uses its own scoop. | Add a scoped unit or dimension with aliases and an explicit conversion policy. |
+
+## Install from a local checkout
+
+Use Dart 3.9 or later in the 3.x series. Place this [package checkout](https://github.com/sampaio-tech/typed-units-of-measurement) beside the application under `typed_units_of_measurement`. Add the following dependency to the application's `pubspec.yaml`.
+
+```yaml
+dependencies:
+  typed_units_of_measurement:
+    path: ../typed_units_of_measurement
+```
+
+Run `dart pub get` in a Dart application or `flutter pub get` in a Flutter application. Import the public entry point shown below. A path dependency requires the same directory layout in CI.
+
+## Convert, calculate and display
+
+Paste this complete program into the consuming project.
+
+```dart
+import 'package:typed_units_of_measurement/typed_units_of_measurement.dart';
+
+void main() {
+  final Measurement<Mass> remaining = Units.kilogram(1) - Units.gram(250);
+  final portion = remaining / 3;
+  final grams = portion.toUnit(Units.gram);
+  final label = MeasurementFormatter(locale: 'pt_BR', display: UnitDisplay.name);
+
+  print(label.format(grams));
+  print(Units.fahrenheit(32).inScale(Units.celsius));
+  print(Dimensions.area(Units.meter(2), Units.centimeter(75)));
+}
+```
+
+The output is `250 gramas`, `0 °C` and `1.5 m²`. Subtraction retains the left unit. The explicit conversion selects grams for presentation. Formatting leaves the value unchanged.
+
+## Read once, then work with a typed value
+
+```dart
+import 'dart:convert';
+import 'package:typed_units_of_measurement/typed_units_of_measurement.dart';
+
+void main() {
+  final parser = MeasurementParser(locale: 'pt_BR');
+  final result = parser.readAs<Mass>('1,5 kg');
+  switch (result) {
+    case Success(:final value):
+      print(value.toUnit(Units.gram).roundedInt());
+      print(jsonEncode(value));
+    case Failure(:final error):
+      print(error.code.name);
+  }
+}
+```
+
+The successful branch prints `1500` and `{"value":"1.5","unit":"kg"}`. Try `1,5 L` to see `incompatibleDimension`. If the field has a separate unit selector, use `parser.readMagnitude('1,5', Units.kilogram)`. A bare number in free text produces `missingUnit`.
+
+## Pick a guide
+
+| I want to… | Start here |
+| --- | --- |
+| Write generic functions, compare quantities or work with temperature | [Typed API and arithmetic](doc/api.md) |
+| Read strings, JSON, records or application objects and handle errors | [Input and error cookbook](doc/input.md) |
+| Preserve a decimal beyond double precision, choose rounding or serialize fractions | [Precision and wire format](doc/precision.md) |
+| Find symbols, list a picker, register aliases or add a new dimension | [Catalog and customization](doc/catalog.md) |
+| Interpret cups, calories, densities and portion counts | [Recipes and nutrition labels](doc/food.md) |
+| Connect a Flutter form to existing Rust integer fields | [MacroSecret integration](doc/macrosecret.md) |
+| Review conversion sources, performance or maintenance checks | [Design and provenance](doc/design.md) |
+
+## Run the examples and checks
+
+From the package root, run the following commands. The [example](example/typed_units_of_measurement.dart) exercises the exported API. The [negative usage check](tool/check_invalid_usage.dart) verifies nine analyzer diagnostics in a temporary file. The benchmark measures lookup and parsing separately from correctness tests.
+
+```sh
+dart pub get
+dart example/typed_units_of_measurement.dart
+dart format --output=none --set-exit-if-changed lib test tool benchmark example
+dart analyze --fatal-infos
+dart test -j 1 -r expanded
+dart tool/check_invalid_usage.dart
+dart benchmark/lookup.dart
+```
