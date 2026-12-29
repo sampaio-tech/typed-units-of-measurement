@@ -150,8 +150,8 @@ void main() {
       expect(
         success(
           reader.readWith((
-            weight: 1500,
-          ), (row) => (value: row.weight, unit: 'g')),
+            amount: 1500,
+          ), (row) => (value: row.amount, unit: 'g')),
         ),
         Units.gram(1500),
       );

@@ -1,6 +1,6 @@
 # Recipes and nutrition labels
 
-[README](../README.md) · [Input and errors](input.md) · [Custom catalogs](catalog.md) · [MacroSecret](macrosecret.md)
+[README](../README.md) · [Input and errors](input.md) · [Custom catalogs](catalog.md) · [Application integration](application-integration.md)
 
 A recipe, a package label and an inventory system can all say “cup” while referring to different quantities. Record the source convention with the data. A Portuguese interface can display a US recipe. A Brazilian label can be read on an English-speaking device.
 

@@ -51,7 +51,7 @@ Grouping defaults to off. Opt in only when the input contract permits it. An Eng
 
 - Use signed integers, decimals, leading decimals such as `.5`, or scientific notation such as `1.5e3 mg` with the selected locale's decimal separator. A leading Unicode minus is accepted in localized text.
 - `1/3 kg` and `-1 1/2 kg` are valid. Use one ordinary space between whole and fractional parts. The sign covers the entire mixed number. A zero denominator fails.
-- A unit can follow directly, as in `1500mg`, or after whitespace. The remaining text is resolved as a single catalog token. The parser does not evaluate expressions or combine `5 ft 10 in`. Use [mixed units](macrosecret.md#reuse-the-existing-preferences) for separate picker values.
+- A unit can follow directly, as in `1500mg`, or after whitespace. The remaining text is resolved as a single catalog token. The parser does not evaluate expressions or combine `3 ft 4 in`. Use [mixed units](application-integration.md#edit-mixed-units) for separate picker values.
 - Symbols distinguish case. `mg` and `Mg` have different factors. English names and plurals are matched without regard to case. Keep the original spelling when forwarding input to the resolver.
 
 ## Adapt records, JSON and existing models

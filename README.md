@@ -13,6 +13,14 @@ Keep the unit attached to a number from the moment you read it until you display
 | A recipe says `cup` without a convention. | Get candidate IDs and select the appropriate recipe or label definition. A food-specific mass needs more information. |
 | A supplier uses its own scoop. | Add a scoped unit or dimension with aliases and an explicit conversion policy. |
 
+## Academic inspiration
+
+This library draws on **Object-Oriented Units of Measurement** by Eric Allen, David Chase, Victor Luchangco, Jan-Willem Maessen and Guy L. Steele Jr. The paper appeared at OOPSLA 2004 and in *ACM SIGPLAN Notices*, volume 39, issue 10, October 2004, pages 384–403. [DOI 10.1145/1035292.1029008](https://doi.org/10.1145/1035292.1029008).
+
+The paper inspired the separation of dimensions, units and quantities, conversion through a primary unit, and the distinction between a scale reading and an interval. For example, subtracting two temperatures gives a temperature difference.
+
+This Dart implementation uses sealed classes and generics for known dimensions, rational arithmetic for exact calculations, and explicit results for uncertain input. Dart lacks the paper’s type-level algebra for arbitrary products. The library therefore checks general dimension vectors at runtime when projecting a result into a named unit. See [the design guide](doc/design.md#from-the-article-to-dart) for the correspondence between the paper and the API.
+
 ## Install from a local checkout
 
 Use Dart 3.9 or later in the 3.x series. Place this [package checkout](https://github.com/sampaio-tech/typed-units-of-measurement) beside the application under `typed_units_of_measurement`. Add the following dependency to the application's `pubspec.yaml`.
@@ -76,7 +84,7 @@ The successful branch prints `1500` and `{"value":"1.5","unit":"kg"}`. Try `1,5 
 | Preserve a decimal beyond double precision, choose rounding or serialize fractions | [Precision and wire format](doc/precision.md) |
 | Find symbols, list a picker, register aliases or add a new dimension | [Catalog and customization](doc/catalog.md) |
 | Interpret cups, calories, densities and portion counts | [Recipes and nutrition labels](doc/food.md) |
-| Connect a Flutter form to existing Rust integer fields | [MacroSecret integration](doc/macrosecret.md) |
+| Save measurements, restore display units and edit mixed units | [Application integration](doc/application-integration.md) |
 | Review conversion sources, performance or maintenance checks | [Design and provenance](doc/design.md) |
 
 ## Run the examples and checks

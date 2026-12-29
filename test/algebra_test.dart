@@ -198,20 +198,20 @@ void main() {
     failure(scale.resolve(double.nan), MeasurementErrorCode.outOfRange);
   });
 
-  test('picker rounds before splitting to carry into the next unit', () {
+  test('mixed units round before splitting and carry into the next unit', () {
     final picker = MixedUnits.feetAndInches;
     expect(
-      success(picker.combine(5, 10)).toUnit(Units.centimeter).roundedInt(),
-      178,
+      success(picker.combine(3, 4)).toUnit(Units.centimeter).roundedInt(),
+      102,
     );
-    final parts = success(picker.split(Units.inch(71.999), fractionDigits: 0));
-    expect(parts.whole, Units.foot(6));
+    final parts = success(picker.split(Units.inch(47.999), fractionDigits: 0));
+    expect(parts.whole, Units.foot(4));
     expect(parts.remainder, Units.inch.zero);
     final exact = success(
-      MixedUnits.stonesAndPounds.split(Units.kilogram(73.25)),
+      MixedUnits.stonesAndPounds.split(Units.kilogram(8.25)),
     );
-    expect(exact.whole + exact.remainder, Units.kilogram(73.25));
-    failure(picker.combine(5, 12), MeasurementErrorCode.outOfRange);
+    expect(exact.whole + exact.remainder, Units.kilogram(8.25));
+    failure(picker.combine(3, 12), MeasurementErrorCode.outOfRange);
     failure(picker.split(Units.foot(-1)), MeasurementErrorCode.outOfRange);
   });
 }

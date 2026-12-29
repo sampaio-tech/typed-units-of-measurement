@@ -1,6 +1,6 @@
 # Precision, rounding and wire format
 
-[Start here](../README.md) · [Parsing and errors](input.md) · [Storage in MacroSecret](macrosecret.md)
+[Start here](../README.md) · [Parsing and errors](input.md) · [Storage and display preferences](application-integration.md)
 
 Use the exact value for arithmetic, a formatted string for people and a documented transport type for storage. These representations have different limits.
 

@@ -3,26 +3,19 @@ import 'dart:convert';
 import 'package:typed_units_of_measurement/typed_units_of_measurement.dart';
 
 void main() {
-  final parser = MeasurementParser(
-    locale: 'pt_BR',
-    kitchen: KitchenSystem.metric,
-  );
+  final parser = MeasurementParser(locale: 'pt_BR');
   final formatter = MeasurementFormatter(locale: 'pt_BR', fractionDigits: 2);
-  switch (parser.readAs<Mass>('72,5 kg')) {
+  switch (parser.readAs<Mass>('2,5 kg')) {
     case Success(:final value):
-      final weightInGrams = value.toUnit(Units.gram).roundedInt();
-      final height = Units.foot(5) + Units.inch(10);
-      final heightInCentimeters = height.toUnit(Units.centimeter).roundedInt();
-      print(
-        jsonEncode({
-          'weightInGrams': weightInGrams,
-          'weightUnit': 'lb',
-          'heightInCentimeters': heightInCentimeters,
-          'heightUnit': 'ftIn',
-        }),
-      );
       print(formatter.format(value.toUnit(Units.pound)));
       print(jsonEncode(value));
+      final length = Units.foot(3) + Units.inch(4);
+      print(
+        jsonEncode({
+          'massGrams': value.toUnit(Units.gram).roundedInt(),
+          'lengthMillimeters': length.toUnit(Units.millimeter).roundedInt(),
+        }),
+      );
     case Failure(:final error):
       print(error);
   }
