@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'package:typed_units_of_measurement/typed_units_of_measurement.dart';
 
+import 'support.dart';
+
 void main() {
   final construction = Stopwatch()..start();
   final catalog = UnitCatalog.standard;
@@ -10,7 +12,7 @@ void main() {
   print(
     'Dart ${Platform.version.split(' ').first} ${Platform.operatingSystem} | ${ids.length} units | cold catalog ${construction.elapsedMicroseconds} µs',
   );
-  _measure(
+  measure(
     'byId (all IDs)',
     200000,
     (index) => catalog.byId(ids[index % ids.length])!.id.length,
@@ -25,7 +27,7 @@ void main() {
     'kilograms',
     'unlisted',
   ];
-  _measure(
+  measure(
     'resolve (symbols, names, ambiguous, miss)',
     100000,
     (index) => switch (catalog.resolve(tokens[index % tokens.length])) {
@@ -33,7 +35,7 @@ void main() {
       Failure(:final error) => error.code.index,
     },
   );
-  _measure(
+  measure(
     'text to typed mass',
     10000,
     (index) =>
@@ -41,28 +43,5 @@ void main() {
           Success(:final value) => value.magnitude.numerator.bitLength,
           Failure(:final error) => throw StateError(error.toString()),
         },
-  );
-}
-
-void _measure(String label, int count, int Function(int) action) {
-  int sample(int runs) {
-    var checksum = 0;
-    for (var index = 0; index < runs; index++) {
-      checksum += action(index);
-    }
-    return checksum;
-  }
-
-  var checksum = sample(count ~/ 2);
-  final samples = <double>[];
-  for (var repetition = 0; repetition < 5; repetition++) {
-    final watch = Stopwatch()..start();
-    checksum += sample(count);
-    watch.stop();
-    samples.add(watch.elapsedTicks * 1e9 / watch.frequency / count);
-  }
-  samples.sort();
-  print(
-    '$label: ${samples[2].toStringAsFixed(1)} ns/op median of 5 × $count, checksum $checksum',
   );
 }

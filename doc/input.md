@@ -180,4 +180,4 @@ void main() {
 
 Defaults are `en_US`, two fractional digits, trimmed zeros, no grouping, a space separator and `UnitDisplay.symbol`. Use `separator: '\u00a0'` for a nonbreaking space. Compact and numeric-only output omit the separator.
 
-`UnitDisplay.name` uses English names with a Portuguese subset. For full localization, pass a `label` callback accepting the unit, rounded `Rational` and resolved locale. Use the app's plural rules on that rounded number. A custom label is presentation text. Register it as an alias separately if it must be accepted as input. Reuse a formatter for a list of rows and keep the original quantity for calculations.
+The original formatter uses English names with a Portuguese subset for `UnitDisplay.name`. For offline plural rules, regional variants, RTL patterns and custom translations, see [Unicode CLDR localization](localization.md). A `label` callback accepts the unit, rounded `Rational` and resolved locale. A translated label is presentation text. Register it as an alias separately if it must be accepted as input. Reuse a formatter for a list of rows and keep the original quantity for calculations.

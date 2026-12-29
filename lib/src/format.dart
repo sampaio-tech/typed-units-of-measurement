@@ -2,6 +2,14 @@ part of '../typed_units_of_measurement.dart';
 
 enum UnitDisplay { symbol, name, identifier, compact, numberOnly }
 
+typedef UnitPattern =
+    String? Function(
+      Unit<Dimension> unit,
+      Cardinal cardinal,
+      UnitWidth width,
+      String locale,
+    );
+
 typedef UnitLabel =
     String Function(Unit<Dimension> unit, Rational displayed, String locale);
 
@@ -43,24 +51,18 @@ final class _LocaleNumbers {
           ),
         );
 
-  String display(String ascii, bool grouping) {
-    final parts = ascii.split('.');
-    final sign = ascii.startsWith('-') ? '-' : '';
-    final whole = parts.first.substring(sign.length);
-    final grouped = StringBuffer(sign);
-    for (var index = 0; index < whole.length; index++) {
-      final remaining = whole.length - index;
-      if (grouping &&
-          index > 0 &&
-          remaining >= primary &&
-          (remaining - primary) % secondary == 0) {
-        grouped.write(group);
-      }
-      grouped.write(whole[index]);
-    }
-    if (parts.length > 1) grouped.write('$decimal${parts.last}');
-    return _digits(grouped.toString(), 48, zero);
-  }
+  late final _displayDigits = LocaleDigits(
+    zero,
+    decimal,
+    group,
+    '-',
+    primary,
+    secondary,
+    1,
+  );
+
+  String display(String ascii, bool grouping) =>
+      _displayDigits.display(ascii, grouping);
 
   String asciiDigits(String text) =>
       _digits(text, zero, 48).replaceAll('−', '-');
@@ -76,12 +78,34 @@ final class MeasurementFormatter {
     this.display = UnitDisplay.symbol,
     this.label,
     this.separator = ' ',
-  }) : _numbers = _LocaleNumbers(locale) {
+  }) : _numbers = _LocaleNumbers(locale),
+       _catalog = null,
+       width = UnitWidth.long,
+       pattern = null {
     RangeError.checkValueInInterval(fractionDigits, 0, 128);
   }
 
-  final _LocaleNumbers _numbers;
-  String get locale => _numbers.format.locale;
+  MeasurementFormatter.localized(
+    UnitLocale? catalog, {
+    this.fractionDigits = 2,
+    this.trimZeros = true,
+    this.grouping = false,
+    this.rounding = Rounding.halfAwayFromZero,
+    this.display = UnitDisplay.name,
+    this.width = UnitWidth.long,
+    this.label,
+    this.pattern,
+    this.separator = ' ',
+  }) : _catalog = catalog,
+       _numbers = catalog == null ? _LocaleNumbers('en_US') : null {
+    RangeError.checkValueInInterval(fractionDigits, 0, 128);
+  }
+
+  final _LocaleNumbers? _numbers;
+  final UnitLocale? _catalog;
+  final UnitWidth width;
+  final UnitPattern? pattern;
+  String get locale => _catalog?.tag ?? _numbers!.format.locale;
   final int fractionDigits;
   final bool trimZeros;
   final bool grouping;
@@ -97,8 +121,28 @@ final class MeasurementFormatter {
       rounding,
       trimZeros,
     );
-    final number = _numbers.display(ascii, grouping);
+    final catalog = _catalog;
+    final number =
+        catalog?.number(ascii, grouping: grouping) ??
+        _numbers!.display(ascii, grouping);
     final unit = quantity.unit;
+    if (display == UnitDisplay.name && catalog != null && label == null) {
+      final category = catalog.cardinal(ascii);
+      String? select(Cardinal form) =>
+          pattern?.call(unit, form, width, locale) ??
+          (identical(UnitCatalog.standard.byId(unit.id), unit)
+              ? catalog.pattern(unit.id, width, form)
+              : null);
+      final template = select(category);
+      if (template != null) {
+        if (template.contains('{0}')) return template.replaceAll('{0}', number);
+        if (!ascii.startsWith('-')) return template;
+        final explicit = select(Cardinal.other);
+        return explicit != null && explicit.contains('{0}')
+            ? explicit.replaceAll('{0}', number)
+            : '$number$separator$template';
+      }
+    }
     final suffix = switch (display) {
       UnitDisplay.numberOnly => '',
       UnitDisplay.identifier => unit.id,
@@ -114,7 +158,7 @@ final class MeasurementFormatter {
   String _name(Unit<Dimension> unit, Rational displayed) {
     if (label != null) return label!(unit, displayed, locale);
     final singular = displayed.abs() == Rational.one;
-    final translated = locale.split('_').first == 'pt'
+    final translated = _catalog == null && locale.split('_').first == 'pt'
         ? _portuguese[unit]
         : null;
     return switch (translated) {
@@ -124,7 +168,7 @@ final class MeasurementFormatter {
   }
 }
 
-final _portuguese = <Unit<Dimension>, (String, String)>{
+final _portuguese = Map<Unit<Dimension>, (String, String)>.unmodifiable({
   Units.gram: ('grama', 'gramas'),
   Units.kilogram: ('quilograma', 'quilogramas'),
   Units.milligram: ('miligrama', 'miligramas'),
@@ -145,4 +189,4 @@ final _portuguese = <Unit<Dimension>, (String, String)>{
   Units.hour: ('hora', 'horas'),
   Units.day: ('dia', 'dias'),
   Units.item: ('unidade', 'unidades'),
-};
+});

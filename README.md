@@ -75,12 +75,38 @@ void main() {
 
 The successful branch prints `1500` and `{"value":"1.5","unit":"kg"}`. Try `1,5 L` to see `incompatibleDimension`. If the field has a separate unit selector, use `parser.readMagnitude('1,5', Units.kilogram)`. A bare number in free text produces `missingUnit`.
 
+## Display a quantity in several languages
+
+Import one [language module](lib/l10n) per supported language. The offline catalogs cover 135 standard unit IDs across 766 locales in 323 languages. The existing formatter and parser remain available without these imports.
+
+```dart
+import 'dart:convert';
+
+import 'package:typed_units_of_measurement/l10n/ar.dart' as ar;
+import 'package:typed_units_of_measurement/l10n/en.dart' as en;
+import 'package:typed_units_of_measurement/l10n/pt.dart' as pt;
+import 'package:typed_units_of_measurement/localization.dart';
+
+void main() {
+  final languages = UnitLocalizations([ar.catalog, en.catalog, pt.catalog]);
+  final distance = Units.meter(2);
+  for (final tag in ['en_US', 'pt_BR', 'ar', 'ar_EG', 'ar_SA']) {
+    final formatter = MeasurementFormatter.localized(languages.lookup(tag));
+    print('$tag  ${formatter.format(distance)}');
+  }
+  print(jsonEncode(distance));
+}
+```
+
+The same two meters appear as `2 meters`, `2 metros`, `2 متر`, `٢ متر` and `متران`. The Saudi Arabic dual already expresses the number. The stored quantity stays `{"value":"2","unit":"m"}` in every language. Use a separate numeric field for editing. See [localization](doc/localization.md) for custom labels, plural rules, RTL text, fallback, data licensing and measured size.
+
 ## Pick a guide
 
 | I want to… | Start here |
 | --- | --- |
 | Write generic functions, compare quantities or work with temperature | [Typed API and arithmetic](doc/api.md) |
 | Read strings, JSON, records or application objects and handle errors | [Input and error cookbook](doc/input.md) |
+| Translate values, handle RTL text or ship selected languages | [Unicode CLDR localization](doc/localization.md) |
 | Preserve a decimal beyond double precision, choose rounding or serialize fractions | [Precision and wire format](doc/precision.md) |
 | Find symbols, list a picker, register aliases or add a new dimension | [Catalog and customization](doc/catalog.md) |
 | Interpret cups, calories, densities and portion counts | [Recipes and nutrition labels](doc/food.md) |
@@ -94,9 +120,11 @@ From the package root, run the following commands. The [example](example/typed_u
 ```sh
 dart pub get
 dart example/typed_units_of_measurement.dart
+dart example/localization.dart
 dart format --output=none --set-exit-if-changed lib test tool benchmark example
 dart analyze --fatal-infos
 dart test -j 1 -r expanded
 dart tool/check_invalid_usage.dart
 dart benchmark/lookup.dart
+dart benchmark/localization.dart
 ```

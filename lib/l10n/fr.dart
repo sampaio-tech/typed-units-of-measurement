@@ -1,0 +1,288 @@
+import '../src/locale_data.dart';
+import '../src/cldr/cardinals.dart';
+import '../src/cldr/common.dart';
+
+final catalog = UnitLanguage('fr', [
+  UnitLocale(
+    'fr',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-BE',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-BF',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-BI',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-BJ',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-BL',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-CA',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table1,
+  ),
+  UnitLocale(
+    'fr-CD',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-CF',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-CG',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-CH',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-CI',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-CM',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-DJ',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-DZ',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-GA',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-GF',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-GN',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-GP',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-GQ',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-HT',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    common0,
+  ),
+  UnitLocale(
+    'fr-KM',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-LU',
+    const LocaleDigits(48, ",", ".", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-MA',
+    const LocaleDigits(48, ",", ".", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-MC',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-MF',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-MG',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-ML',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-MQ',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-MR',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-MU',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-NC',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-NE',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-PF',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-PM',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-RE',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-RW',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-SC',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-SN',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-SY',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-TD',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-TG',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-TN',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-VU',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-WF',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+  UnitLocale(
+    'fr-YT',
+    const LocaleDigits(48, ",", " ", "-", 3, 3, 1),
+    cardinal18,
+    _table0,
+  ),
+]);
+final _table0 = PatternTable(
+  r'''{"%":["{0} pour cent","{0} %","{0} %"],"A":[{"one":"{0} ampère","other":"{0} ampères"},"{0} A","{0}A"],"B":[{"one":"{0} octet","other":"{0} octets"},"{0} o","{0}o"],"C":[{"one":"{0} coulomb","other":"{0} coulombs"},"{0} C","{0} C"],"F":[{"one":"{0} farad","other":"{0} farads"},"{0} F","{0} F"],"GB":[{"one":"{0} gigaoctet","other":"{0} gigaoctets"},"{0} Go","{0}Go"],"GHz":["{0} gigahertz","{0} GHz","{0}GHz"],"GW":[{"one":"{0} gigawatt","other":"{0} gigawatts"},"{0} GW","{0}GW"],"Gbit":[{"one":"{0} gigabit","other":"{0} gigabits"},"{0} Gbit","{0}Gbit"],"H":[{"one":"{0} henry","other":"{0} henrys"},"{0} H","{0} H"],"Hz":["{0} hertz","{0} Hz","{0}Hz"],"J":[{"one":"{0} joule","other":"{0} joules"},"{0} J","{0}J"],"K":[{"one":"{0} kelvin","other":"{0} kelvins"},"{0} K","{0}K"],"L":[{"one":"{0} litre","other":"{0} litres"},"{0} l","{0}l"],"MB":[{"one":"{0} mégaoctet","other":"{0} mégaoctets"},"{0} Mo","{0}Mo"],"MHz":["{0} mégahertz","{0} MHz","{0}MHz"],"ML":[{"one":"{0} mégalitre","other":"{0} mégalitres"},"{0} Ml","{0}Ml"],"MPa":[{"one":"{0} mégapascal","other":"{0} mégapascals"},"{0} MPa","{0}MPa"],"MW":[{"one":"{0} mégawatt","other":"{0} mégawatts"},"{0} MW","{0}MW"],"Mbit":[{"one":"{0} mégabit","other":"{0} mégabits"},"{0} Mbit","{0}Mbit"],"N":[{"one":"{0} newton","other":"{0} newtons"},"{0} N","{0}N"],"PB":[{"one":"{0} pétaoctet","other":"{0} pétaoctets"},"{0} Po","{0}Po"],"Pa":[{"one":"{0} pascal","other":"{0} pascals"},"{0} Pa","{0}Pa"],"S":["{0} siemens","{0} S","{0} S"],"T":[{"one":"{0} tesla","other":"{0} teslas"},"{0} T","{0} T"],"TB":[{"one":"{0} téraoctet","other":"{0} téraoctets"},"{0} To","{0}To"],"Tbit":[{"one":"{0} térabit","other":"{0} térabits"},{"one":"{0} Tbit","other":"{0} Tbit"},"{0}Tbit"],"V":[{"one":"{0} volt","other":"{0} volts"},"{0} V","{0}V"],"W":[{"one":"{0} watt","other":"{0} watts"},"{0} W","{0}W"],"Wb":[{"one":"{0} weber","other":"{0} webers"},"{0} Wb","{0} Wb"],"acre":[{"one":"{0} acre anglo-saxonne","other":"{0} acres anglo-saxonnes"},"{0} ac","{0}ac"],"arcmin":[{"one":"{0} minute d’arc","other":"{0} minutes d’arc"},"{0}′","{0}′"],"arcsec":[{"one":"{0} seconde d’arc","other":"{0} secondes d’arc"},"{0}″","{0}″"],"atm":[{"one":"{0} atmosphère","other":"{0} atmosphères"},"{0} atm","{0}atm"],"au":[{"one":"{0} unité astronomique","other":"{0} unités astronomiques"},"{0} ua","{0}ua"],"bar":[{"one":"{0} bar","other":"{0} bars"},{"one":"{0} bar","other":"{0} bars"},"{0}bar"],"bit":[{"one":"{0} bit","other":"{0} bits"},"{0} bit","{0}bit"],"cL":[{"one":"{0} centilitre","other":"{0} centilitres"},"{0} cl","{0}cl"],"cal":[{"one":"{0} calorie","other":"{0} calories"},"{0} cal","{0}cal"],"cd":[{"one":"{0} candela","other":"{0} candelas"},"{0} cd","{0}cd"],"cm":[{"one":"{0} centimètre","other":"{0} centimètres"},"{0} cm","{0}cm"],"cm²":[{"one":"{0} centimètre carré","other":"{0} centimètres carrés"},"{0} cm²","{0}cm²"],"cm³":[{"one":"{0} centimètre cube","other":"{0} centimètres cubes"},"{0} cm³","{0}cm³"],"ct":[{"one":"{0} carat","other":"{0} carats"},"{0} ct","{0}ct"],"cup_metric":[{"one":"{0} tasse métrique","other":"{0} tasses métriques"},"{0} tm","{0}tm"],"cup_us":[{"one":"{0} tasse","other":"{0} tasses"},{"one":"{0} tasse","other":"{0} tasses"},"{0}ta"],"d":[{"one":"{0} jour","other":"{0} jours"},"{0} j","{0}j"],"dL":[{"one":"{0} décilitre","other":"{0} décilitres"},"{0} dl","{0}dl"],"dm":[{"one":"{0} décimètre","other":"{0} décimètres"},"{0} dm","{0} dm"],"eV":[{"one":"{0} électronvolt","other":"{0} électronvolts"},"{0} eV","{0}eV"],"fl_oz_imp":[{"one":"{0} once liquide impériale","other":"{0} onces liquides impériales"},"{0} fl oz imp.","{0}fl oz imp"],"fl_oz_us":[{"one":"{0} once liquide","other":"{0} onces liquides"},"{0} fl oz","{0}fl oz"],"ft":[{"one":"{0} pied","other":"{0} pieds"},"{0} pi","{0}′"],"ft²":[{"one":"{0} pied carré","other":"{0} pieds carrés"},"{0} pi²","{0}pi²"],"ft³":[{"one":"{0} pied cube","other":"{0} pieds cubes"},"{0} pi³","{0}pi³"],"g":[{"one":"{0} gramme","other":"{0} grammes"},"{0} g","{0}g"],"g0":["{0} fois l’accélération de pesanteur terrestre","{0} force g","{0} force g"],"gal_imp":[{"one":"{0} gallon impérial","other":"{0} gallons impériaux"},"{0} gal imp.","{0}gal imp."],"gal_us":[{"one":"{0} gallon","other":"{0} gallons"},"{0} gal","{0}gal"],"gr":[{"one":"{0} grain","other":"{0} grains"},"{0} grains",{"one":"{0} grain","other":"{0} grains"}],"h":[{"one":"{0} heure","other":"{0} heures"},"{0} h","{0}h"],"hL":[{"one":"{0} hectolitre","other":"{0} hectolitres"},"{0} hl","{0}hl"],"hPa":[{"one":"{0} hectopascal","other":"{0} hectopascals"},"{0} hPa","{0}hPa"],"ha":[{"one":"{0} hectare","other":"{0} hectares"},"{0} ha","{0}ha"],"in":[{"one":"{0} pouce","other":"{0} pouces"},"{0} po","{0}″"],"in²":[{"one":"{0} pouce carré","other":"{0} pouces carrés"},"{0} po²","{0}po²"],"in³":[{"one":"{0} pouce cube","other":"{0} pouces cubes"},"{0} po³","{0}po³"],"item":[{"one":"{0} item","other":"{0} items"},"{0} items",{"one":"{0}item","other":"{0}items"}],"kB":[{"one":"{0} kilooctet","other":"{0} kilooctets"},"{0} ko","{0}ko"],"kHz":["{0} kilohertz","{0} kHz","{0}kHz"],"kJ":[{"one":"{0} kilojoule","other":"{0} kilojoules"},"{0} kJ","{0}kJ"],"kPa":[{"one":"{0} kilopascal","other":"{0} kilopascals"},"{0} kPa","{0}kPa"],"kW":[{"one":"{0} kilowatt","other":"{0} kilowatts"},"{0} kW","{0}kW"],"kWh":[{"one":"{0} kilowatt-heure","other":"{0} kilowatt-heures"},"{0} kWh","{0}kWh"],"kat":[{"one":"{0} katal","other":"{0} katals"},"{0} kat","{0} kat"],"kbit":[{"one":"{0} kilobit","other":"{0} kilobits"},"{0} kbit","{0}kbit"],"kcal":[{"one":"{0} kilocalorie","other":"{0} kilocalories"},"{0} kcal","{0}kcal"],"kg":[{"one":"{0} kilogramme","other":"{0} kilogrammes"},"{0} kg","{0}kg"],"km":[{"one":"{0} kilomètre","other":"{0} kilomètres"},"{0} km","{0}km"],"km/h":[{"one":"{0} kilomètre par heure","other":"{0} kilomètres par heure"},"{0} km/h","{0}km/h"],"km²":[{"one":"{0} kilomètre carré","other":"{0} kilomètres carrés"},"{0} km²","{0}km²"],"km³":[{"one":"{0} kilomètre cube","other":"{0} kilomètres cubes"},"{0} km³","{0}km³"],"kn":[{"one":"{0} nœud","other":"{0} nœuds"},"{0} nd","{0} nd"],"lb":[{"one":"{0} livre","other":"{0} livres"},"{0} lb","{0}lb"],"lm":[{"one":"{0} lumen","other":"{0} lumens"},"{0} lm","{0}lm"],"lx":["{0} lux","{0} lx","{0}lx"],"m":[{"one":"{0} mètre","other":"{0} mètres"},"{0} m","{0}m"],"m/s":[{"one":"{0} mètre par seconde","other":"{0} mètres par seconde"},"{0} m/s",{"one":"{0} m/s","other":"{0}m/s"}],"m/s²":[{"one":"{0} mètre par seconde carrée","other":"{0} mètres par seconde carrée"},"{0} m/s²","{0}m/s²"],"mA":[{"one":"{0} milliampère","other":"{0} milliampères"},"{0} mA","{0}mA"],"mL":[{"one":"{0} millilitre","other":"{0} millilitres"},"{0} ml","{0}ml"],"mW":[{"one":"{0} milliwatt","other":"{0} milliwatts"},"{0} mW","{0}mW"],"mg":[{"one":"{0} milligramme","other":"{0} milligrammes"},"{0} mg","{0}mg"],"mi":[{"one":"{0} mile","other":"{0} miles"},"{0} mi","{0}mi"],"min":[{"one":"{0} minute","other":"{0} minutes"},"{0} min","{0}min"],"mi²":[{"one":"{0} mille carré","other":"{0} milles carrés"},"{0} mi²","{0}mi²"],"mm":[{"one":"{0} millimètre","other":"{0} millimètres"},"{0} mm","{0}mm"],"mol":[{"one":"{0} mole","other":"{0} moles"},"{0} mol","{0}mol"],"mph":[{"one":"{0} mile par heure","other":"{0} miles par heure"},"{0} mi/h","{0} mi/h"],"ms":[{"one":"{0} milliseconde","other":"{0} millisecondes"},"{0} ms","{0}ms"],"m²":[{"one":"{0} mètre carré","other":"{0} mètres carrés"},"{0} m²","{0}m²"],"m³":[{"one":"{0} mètre cube","other":"{0} mètres cubes"},"{0} m³","{0}m³"],"nm":[{"one":"{0} nanomètre","other":"{0} nanomètres"},"{0} nm","{0} nm"],"nmi":[{"one":"{0} mille marin","other":"{0} milles marins"},"{0} nmi","{0} nmi"],"ns":[{"one":"{0} nanoseconde","other":"{0} nanosecondes"},"{0} ns","{0}ns"],"oz":[{"one":"{0} once","other":"{0} onces"},"{0} oz","{0}oz"],"oz_t":[{"one":"{0} once troy","other":"{0} onces troy"},"{0} oz t","{0}oz t"],"pm":[{"one":"{0} picomètre","other":"{0} picomètres"},"{0} pm","{0}pm"],"ppm":[{"one":"{0} partie par million","other":"{0} parties par million"},"{0} ppm","{0}ppm"],"pt_imp":["{0} pt Imp.","{0} pt Imp.","{0} pt Imp."],"pt_us":[{"one":"{0} pinte","other":"{0} pintes"},"{0} pte","{0}pte"],"qt_imp":[{"one":"{0} quart impérial","other":"{0} quarts impériaux"},"{0} qt imp.","{0}qt imp."],"qt_us":[{"one":"{0} quart","other":"{0} quarts"},"{0} qt","{0}qt"],"rad":[{"one":"{0} radian","other":"{0} radians"},"{0} rad","{0} rad"],"s":[{"one":"{0} seconde","other":"{0} secondes"},"{0} s","{0}s"],"sr":[{"one":"{0} stéradian","other":"{0} stéradians"},"{0} sr","{0} sr"],"st":[{"one":"{0} stone","other":"{0} stones"},"{0} st","{0} st"],"t":[{"one":"{0} tonne","other":"{0} tonnes"},"{0} t","{0}t"],"tbsp_us":[{"one":"{0} cuillère à soupe","other":"{0} cuillères à soupe"},"{0} c. à s.","{0}CàS"],"ton_us":[{"one":"{0} tonne courte","other":"{0} tonnes courtes"},"{0} sh tn","{0} sh tn"],"tsp_us":[{"one":"{0} cuillère à café","other":"{0} cuillères à café"},"{0} c. à c.","{0}CàC"],"turn":[{"one":"{0} tour","other":"{0} tours"},"{0} tr","{0}tr"],"wk":[{"one":"{0} semaine","other":"{0} semaines"},"{0} sem.","{0}sem."],"yd":[{"one":"{0} yard","other":"{0} yards"},"{0} yd","{0}yd"],"yd²":[{"one":"{0} yard carré","other":"{0} yards carrés"},"{0} yd²","{0}yd²"],"yd³":[{"one":"{0} yard cube","other":"{0} yards cubes"},"{0} yd³","{0}yd³"],"°":[{"one":"{0} degré","other":"{0} degrés"},"{0}°","{0}°"],"°C":[{"one":"{0} degré Celsius","other":"{0} degrés Celsius"},"{0} °C","{0}°C"],"°F":[{"one":"{0} degré Fahrenheit","other":"{0} degrés Fahrenheit"},"{0} °F","{0}°F"],"°R":["{0} °R","{0} °R","{0} °R"],"µg":[{"one":"{0} microgramme","other":"{0} microgrammes"},"{0} μg","{0}μg"],"µm":[{"one":"{0} micromètre","other":"{0} micromètres"},"{0} μm","{0} μm"],"µs":[{"one":"{0} microseconde","other":"{0} microsecondes"},"{0} μs","{0}μs"],"Ω":[{"one":"{0} ohm","other":"{0} ohms"},"{0} Ω","{0}Ω"],"‰":["{0} pour mille","{0} ‰","{0}‰"]}''',
+);
+final _table1 = PatternTable(
+  r'''{"%":["{0} pour cent","{0} %","{0}%"],"A":[{"one":"{0} ampère","other":"{0} ampères"},"{0} A","{0}A"],"B":[{"one":"{0} octet","other":"{0} octets"},"{0} o","{0}o"],"C":[{"one":"{0} coulomb","other":"{0} coulombs"},"{0} C","{0}C"],"F":[{"one":"{0} farad","other":"{0} farads"},"{0} F","{0}F"],"GB":[{"one":"{0} gigaoctet","other":"{0} gigaoctets"},"{0} Go","{0}Go"],"GHz":["{0} gigahertz","{0} GHz","{0}GHz"],"GW":[{"one":"{0} gigawatt","other":"{0} gigawatts"},"{0} GW","{0}GW"],"Gbit":[{"one":"{0} gigabit","other":"{0} gigabits"},"{0} Gb","{0}Gb"],"H":[{"one":"{0} henry","other":"{0} henrys"},"{0} H","{0}H"],"Hz":["{0} hertz","{0} Hz","{0}Hz"],"J":[{"one":"{0} joule","other":"{0} joules"},"{0} J","{0}J"],"K":[{"one":"{0} kelvin","other":"{0} kelvins"},"{0} K","{0}K"],"L":[{"one":"{0} litre","other":"{0} litres"},"{0} l","{0}l"],"MB":[{"one":"{0} mégaoctet","other":"{0} mégaoctets"},"{0} Mo","{0}Mo"],"MHz":["{0} mégahertz","{0} MHz","{0}MHz"],"ML":[{"one":"{0} mégalitre","other":"{0} mégalitres"},"{0} Ml","{0}Ml"],"MPa":[{"one":"{0} mégapascal","other":"{0} mégapascals"},"{0} MPa","{0}MPa"],"MW":[{"one":"{0} mégawatt","other":"{0} mégawatts"},"{0} MW","{0}MW"],"Mbit":[{"one":"{0} mégabit","other":"{0} mégabits"},"{0} Mb","{0}Mb"],"N":[{"one":"{0} newton","other":"{0} newtons"},"{0} N","{0}N"],"PB":[{"one":"{0} pétaoctet","other":"{0} pétaoctets"},"{0} Po","{0}Po"],"Pa":[{"one":"{0} pascal","other":"{0} pascals"},"{0} Pa","{0}Pa"],"S":["{0} siemens","{0} S","{0}S"],"T":[{"one":"{0} tesla","other":"{0} teslas"},"{0} T","{0}T"],"TB":[{"one":"{0} téraoctet","other":"{0} téraoctets"},"{0} To","{0}To"],"Tbit":[{"one":"{0} térabit","other":"{0} térabits"},"{0} Tb","{0}Tb"],"V":[{"one":"{0} volt","other":"{0} volts"},"{0} V","{0}V"],"W":[{"one":"{0} watt","other":"{0} watts"},"{0} W","{0}W"],"Wb":[{"one":"{0} weber","other":"{0} webers"},"{0} Wb","{0}Wb"],"acre":[{"one":"{0} acre","other":"{0} acres"},"{0} ac","{0}ac"],"arcmin":[{"one":"{0} minute d’arc","other":"{0} minutes d’arc"},"{0}′","{0}′"],"arcsec":[{"one":"{0} seconde d’arc","other":"{0} secondes d’arc"},"{0}″","{0}″"],"atm":[{"one":"{0} atmosphère","other":"{0} atmosphères"},"{0} atm","{0}atm"],"au":[{"one":"{0} unité astronomique","other":"{0} unités astronomiques"},"{0} ua","{0}ua"],"bar":[{"one":"{0} bar","other":"{0} bars"},{"one":"{0} bar","other":"{0} bars"},"{0}bar"],"bit":[{"one":"{0} bit","other":"{0} bits"},"{0} bit","{0}bit"],"cL":[{"one":"{0} centilitre","other":"{0} centilitres"},"{0} cl","{0}cl"],"cal":[{"one":"{0} calorie","other":"{0} calories"},"{0} cal","{0}cal"],"cd":[{"one":"{0} candela","other":"{0} candelas"},"{0} cd","{0}cd"],"cm":[{"one":"{0} centimètre","other":"{0} centimètres"},"{0} cm","{0}cm"],"cm²":[{"one":"{0} centimètre carré","other":"{0} centimètres carrés"},"{0} cm²","{0}cm²"],"cm³":[{"one":"{0} centimètre cube","other":"{0} centimètres cubes"},"{0} cm³","{0}cm³"],"ct":[{"one":"{0} carat","other":"{0} carats"},"{0} ct","{0}ct"],"cup_metric":[{"one":"{0} tasse métrique","other":"{0} tasses métriques"},"{0} tm","{0}tm"],"cup_us":[{"one":"{0} tasse","other":"{0} tasses"},{"one":"{0} tasse","other":"{0} tasses"},"{0}ta"],"d":[{"one":"{0} jour","other":"{0} jours"},"{0} j","{0}j"],"dL":[{"one":"{0} décilitre","other":"{0} décilitres"},"{0} dl","{0}dl"],"dm":[{"one":"{0} décimètre","other":"{0} décimètres"},"{0} dm","{0}dm"],"eV":[{"one":"{0} électronvolt","other":"{0} électronvolts"},"{0} eV","{0}eV"],"fl_oz_imp":[{"one":"{0} once liquide impériale","other":"{0} onces liquides impériales"},"{0} oz liq imp.","{0}oz liq imp."],"fl_oz_us":[{"one":"{0} once liquide","other":"{0} onces liquides"},"{0} oz liq.","{0}oz liq."],"ft":[{"one":"{0} pied","other":"{0} pieds"},"{0} pi","{0}pi"],"ft²":[{"one":"{0} pied carré","other":"{0} pieds carrés"},"{0} pi²","{0}pi²"],"ft³":[{"one":"{0} pied cube","other":"{0} pieds cubes"},"{0} pi³","{0}pi³"],"g":[{"one":"{0} gramme","other":"{0} grammes"},"{0} g","{0}g"],"g0":["{0} fois l’accélération de pesanteur terrestre","{0} G","{0} G"],"gal_imp":[{"one":"{0} gallon impérial","other":"{0} gallons impériaux"},"{0} gal Imp","{0}/gal imp"],"gal_us":[{"one":"{0} gallon","other":"{0} gallons"},"{0} gal","{0}gal"],"gr":[{"one":"{0} grain","other":"{0} grains"},{"one":"{0} grain","other":"{0} grains"},{"one":"{0} grain","other":"{0} grains"}],"h":[{"one":"{0} heure","other":"{0} heures"},"{0} h","{0}h"],"hL":[{"one":"{0} hectolitre","other":"{0} hectolitres"},"{0} hl","{0}hl"],"hPa":[{"one":"{0} hectopascal","other":"{0} hectopascals"},"{0} hPa","{0}hPa"],"ha":[{"one":"{0} hectare","other":"{0} hectares"},"{0} ha","{0}ha"],"in":[{"one":"{0} pouce","other":"{0} pouces"},"{0} po","{0}po"],"in²":[{"one":"{0} pouce carré","other":"{0} pouces carrés"},"{0} po²","{0}po²"],"in³":[{"one":"{0} pouce cube","other":"{0} pouces cubes"},"{0} po³","{0}po³"],"item":[{"one":"{0} item","other":"{0} items"},{"one":"{0} item","other":"{0} items"},{"one":"{0}item","other":"{0}items"}],"kB":[{"one":"{0} kilooctet","other":"{0} kilooctets"},"{0} ko","{0}ko"],"kHz":["{0} kilohertz","{0} kHz","{0}kHz"],"kJ":[{"one":"{0} kilojoule","other":"{0} kilojoules"},"{0} kJ","{0}kJ"],"kPa":[{"one":"{0} kilopascal","other":"{0} kilopascals"},"{0} kPa","{0}kPa"],"kW":[{"one":"{0} kilowatt","other":"{0} kilowatts"},"{0} kW","{0}kW"],"kWh":[{"one":"{0} kilowattheure","other":"{0} kilowattheures"},"{0} kWh","{0}kWh"],"kat":[{"one":"{0} katal","other":"{0} katals"},"{0} kat","{0}kat"],"kbit":[{"one":"{0} kilobit","other":"{0} kilobits"},"{0} kb","{0}kb"],"kcal":[{"one":"{0} kilocalorie","other":"{0} kilocalories"},"{0} kcal","{0}kcal"],"kg":[{"one":"{0} kilogramme","other":"{0} kilogrammes"},"{0} kg","{0}kg"],"km":[{"one":"{0} kilomètre","other":"{0} kilomètres"},"{0} km","{0}km"],"km/h":[{"one":"{0} kilomètre par heure","other":"{0} kilomètres par heure"},"{0} km/h","{0}km/h"],"km²":[{"one":"{0} kilomètre carré","other":"{0} kilomètres carrés"},"{0} km²","{0}km²"],"km³":[{"one":"{0} kilomètre cube","other":"{0} kilomètres cubes"},"{0} km³","{0}km³"],"kn":[{"one":"{0} nœud","other":"{0} nœuds"},"{0} nd","{0}nd"],"lb":[{"one":"{0} livre","other":"{0} livres"},"{0} lb","{0}lb"],"lm":[{"one":"{0} lumen","other":"{0} lumens"},"{0} lm","{0}lm"],"lx":["{0} lux","{0} lx","{0}lx"],"m":[{"one":"{0} mètre","other":"{0} mètres"},"{0} m","{0}m"],"m/s":[{"one":"{0} mètre par seconde","other":"{0} mètres par seconde"},"{0} m/s",{"one":"{0} m/s","other":"{0}m/s"}],"m/s²":[{"one":"{0} mètre par seconde carrée","other":"{0} mètres par seconde carrée"},"{0} m/s²","{0}m/s²"],"mA":[{"one":"{0} milliampère","other":"{0} milliampères"},"{0} mA","{0}mA"],"mL":[{"one":"{0} millilitre","other":"{0} millilitres"},"{0} ml","{0}ml"],"mW":[{"one":"{0} milliwatt","other":"{0} milliwatts"},"{0} mW","{0}mW"],"mg":[{"one":"{0} milligramme","other":"{0} milligrammes"},"{0} mg","{0}mg"],"mi":[{"one":"{0} mille","other":"{0} milles"},"{0} mi","{0}mi"],"min":[{"one":"{0} minute","other":"{0} minutes"},"{0} min","{0}m"],"mi²":[{"one":"{0} mille carré","other":"{0} milles carrés"},"{0} mi²","{0}mi²"],"mm":[{"one":"{0} millimètre","other":"{0} millimètres"},"{0} mm","{0}mm"],"mol":[{"one":"{0} mole","other":"{0} moles"},"{0} mol","{0}mol"],"mph":[{"one":"{0} mille à l’heure","other":"{0} milles à l’heure"},"{0} mi/h","{0} mi/h"],"ms":[{"one":"{0} milliseconde","other":"{0} millisecondes"},"{0} ms","{0}ms"],"m²":[{"one":"{0} mètre carré","other":"{0} mètres carrés"},"{0} m²","{0}m²"],"m³":[{"one":"{0} mètre cube","other":"{0} mètres cubes"},"{0} m³","{0}m³"],"nm":[{"one":"{0} nanomètre","other":"{0} nanomètres"},"{0} nm","{0}nm"],"nmi":[{"one":"{0} mille marin","other":"{0} milles marins"},"{0} NM","{0}NM"],"ns":[{"one":"{0} nanoseconde","other":"{0} nanosecondes"},"{0} ns","{0}ns"],"oz":[{"one":"{0} once","other":"{0} onces"},"{0} oz","{0}oz"],"oz_t":[{"one":"{0} once troy","other":"{0} onces troy"},"{0} oz t","{0}oz t"],"pm":[{"one":"{0} picomètre","other":"{0} picomètres"},"{0} pm","{0}pm"],"ppm":[{"one":"{0} partie par million","other":"{0} parties par million"},"{0} ppm","{0}ppm"],"pt_imp":["{0} pt Imp.","{0} pt Imp.","{0} pt Imp."],"pt_us":[{"one":"{0} chopine","other":"{0} chopines"},"{0} chop","{0}chop"],"qt_imp":[{"one":"{0} pinte impériale","other":"{0} pintes impériales"},"{0} pte imp","{0}pte imp"],"qt_us":[{"one":"{0} pinte","other":"{0} pintes"},"{0} pte","{0}pte"],"rad":[{"one":"{0} radian","other":"{0} radians"},"{0} rad","{0}rad"],"s":[{"one":"{0} seconde","other":"{0} secondes"},"{0} s","{0}s"],"sr":[{"one":"{0} stéradian","other":"{0} stéradians"},"{0} sr","{0}sr"],"st":["{0} stone","{0} st","{0}st"],"t":[{"one":"{0} tonne","other":"{0} tonnes"},"{0} t","{0}t"],"tbsp_us":[{"one":"{0} cuillère à soupe","other":"{0} cuillères à soupe"},"{0} c. à s.","{0}c. à s."],"ton_us":[{"one":"{0} tonne courte","other":"{0} tonnes courtes"},"{0} tc","{0}tc"],"tsp_us":[{"one":"{0} cuillère à thé","other":"{0} cuillères à thé"},"{0} c. à t.","{0}c. à t."],"turn":[{"one":"{0} tour","other":"{0} tours"},"{0} tr","{0}tr"],"wk":[{"one":"{0} semaine","other":"{0} semaines"},"{0} sem.","{0}sem"],"yd":[{"one":"{0} verge","other":"{0} verges"},"{0} vg","{0}vg"],"yd²":[{"one":"{0} verge carrée","other":"{0} verges carrées"},"{0} vg²","{0}vg²"],"yd³":[{"one":"{0} verge cube","other":"{0} verges cubes"},"{0} vg³","{0}vg³"],"°":[{"one":"{0} degré","other":"{0} degrés"},"{0}°","{0}°"],"°C":[{"one":"{0} degré Celsius","other":"{0} degrés Celsius"},"{0} °C","{0}°C"],"°F":[{"one":"{0} degré Fahrenheit","other":"{0} degrés Fahrenheit"},"{0} °F","{0}°F"],"°R":["{0} °R","{0} °R","{0} °R"],"µg":[{"one":"{0} microgramme","other":"{0} microgrammes"},"{0} μg","{0}μg"],"µm":[{"one":"{0} micromètre","other":"{0} micromètres"},"{0} μm","{0}μm"],"µs":[{"one":"{0} microseconde","other":"{0} microsecondes"},"{0} μs","{0}μs"],"Ω":[{"one":"{0} ohm","other":"{0} ohms"},"{0} Ω","{0}Ω"],"‰":["{0} pour mille","{0} ‰","{0}‰"]}''',
+);

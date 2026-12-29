@@ -31,9 +31,11 @@ Dart has reified generics and sealed types. It has no MetaGen metaclasses, depen
 
 The earlier Creme grocery measurement prototype informed this design. It established typed dimensions, a kilogram reference, symbol factories and dynamic input. Regression tests cover milligram dispatch, centigrams, true subtraction and heterogeneous lists. An unrecognized unit returns its token in a typed error until an explicit definition is supplied. System selection uses a caller-selected target or kitchen policy.
 
-A pure Dart result type keeps the package independent of Flutter and application services. [Rational](https://pub.dev/packages/rational) provides reduced fractions and [intl](https://pub.dev/packages/intl) supplies locale symbols. The public library exports only the rational type from the former. The library declares no Dart extensions.
+A pure Dart result type keeps the package independent of Flutter and application services. [Rational](https://pub.dev/packages/rational) provides reduced fractions and [intl](https://pub.dev/packages/intl) supplies locale symbols for parsing and the original formatter. The [opt-in display catalogs](localization.md) use generated Unicode CLDR data. The public library exports only the rational type from the former. The library declares no Dart extensions.
 
 ### Third-party notices
+
+Generated data comes from Unicode CLDR 48.0.0, copyright © 2004–2025 Unicode, Inc. Preserve the [Unicode License v3 notice](../LICENSE-UNICODE) when distributing these catalogs.
 
 Dart resolves these dependencies from the package manifest. This repository contains no vendored dependency sources. The versions below identify the releases inspected for these notices.
 

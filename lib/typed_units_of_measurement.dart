@@ -4,6 +4,9 @@ import 'dart:math' as math;
 import 'package:intl/intl.dart';
 import 'package:rational/rational.dart' show Rational;
 
+import 'src/locale_data.dart';
+
+export 'src/locale_data.dart' show Cardinal, UnitLocale, UnitWidth;
 export 'package:rational/rational.dart' show Rational;
 
 part 'src/dimension.dart';
