@@ -1,0 +1,12 @@
+name: typed_units_of_measurement
+description: Typed quantities, exact conversion, extensible unit catalogs and localized measurement input for Dart.
+version: 0.1.0
+repository: https://github.com/sampaio-tech/typed-units-of-measurement
+environment:
+  sdk: '>=3.9.0 <4.0.0'
+dependencies:
+  intl: ^0.20.2
+  rational: ^2.2.3
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.26.0
