@@ -1,6 +1,14 @@
 # Typed units of measurement
 
-Keep the unit attached to a number from the moment you read it until you display or store it. This pure Dart package combines typed arithmetic, exact rational values and localized input. The [standard catalog](doc/catalog.md) contains 909 units and scales across 39 named dimensions.
+Keep the unit attached to a number from the moment you read it until you display or store it. This pure Dart package combines typed arithmetic, exact rational values and localized input. The [standard catalog](doc/catalog.md) contains **909 units and scales across 39 named dimensions**.
+
+## Localization at a glance
+
+[Unicode CLDR 48.0.0](doc/localization.md) provides **long, short and narrow patterns for 135 standard unit IDs** across **766 locales in 323 languages**. Coverage includes inherited patterns and shared symbols. Unmapped units use their own names unless you supply a custom label.
+
+- **Display** — Import only the [language modules](lib/l10n) you need. The formatter decodes the selected locale’s patterns on first use. It selects plurals from the exact displayed decimal, including visible zeros, and preserves right-to-left (RTL) patterns for Arabic and Hebrew.
+- **Numbers** — The localized formatter uses CLDR digits and separators. Locales can share a number format. The original formatter and [numeric input](doc/input.md) use the locales supported by `intl`.
+- **Input** — The parser recognizes registered IDs, symbols, names and aliases. To accept a translated label, [register an alias](doc/catalog.md) explicitly.
 
 ## What goes wrong with a plain number?
 
@@ -77,7 +85,7 @@ The successful branch prints `1500` and `{"value":"1.5","unit":"kg"}`. Try `1,5 
 
 ## Display a quantity in several languages
 
-Import one [language module](lib/l10n) per supported language. The offline catalogs cover 135 standard unit IDs across 766 locales in 323 languages. The existing formatter and parser remain available without these imports.
+Select a locale at runtime from the languages you import. The catalogs work offline, and the original formatter and parser remain available without these imports.
 
 ```dart
 import 'dart:convert';
